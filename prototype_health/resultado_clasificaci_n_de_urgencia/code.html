@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MEDIQ Perú AI - Resultado de Clasificación</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed-variant": "#793100",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary": "#943e00",
+                        "outline": "#727785",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d9e3f6",
+                        "secondary-fixed": "#c9e6ff",
+                        "secondary-container": "#39b8fd",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-surface": "#121c2a",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-primary-fixed-variant": "#004590",
+                        "inverse-surface": "#27313f",
+                        "on-primary": "#ffffff",
+                        "on-background": "#121c2a",
+                        "on-tertiary-container": "#fff3ef",
+                        "outline-variant": "#c1c6d5",
+                        "on-primary-container": "#f4f5ff",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "secondary": "#006591",
+                        "surface-container-highest": "#d9e3f6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary": "#0056b0",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#004666",
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-primary": "#abc7ff",
+                        "surface-dim": "#d0dbed",
+                        "surface-tint": "#005cbc",
+                        "surface-container-low": "#eff4ff",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414753",
+                        "surface-container": "#e6eeff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#bb5000",
+                        "primary-container": "#0f6edb",
+                        "surface-container-high": "#dee9fc"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-tablet": "32px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "touch-target": "48px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "label-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "button": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "display-lg": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "headline-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "headline-lg": ["Atkinson Hyperlegible Next", "sans-serif"],
+                        "body-lg": ["Atkinson Hyperlegible Next", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "button": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container pb-24 md:pb-12">
+<main class="w-full max-w-[1024px] mx-auto px-margin-mobile md:px-margin-tablet pt-8 md:pt-12">
+<div class="mb-8 flex items-center">
+<button class="inline-flex items-center gap-2 text-primary hover:bg-surface-container-low px-4 py-3 rounded-full transition-colors font-button text-button min-h-[48px]">
+<span aria-hidden="true" class="material-symbols-outlined">arrow_back</span>
+<span>Volver al dashboard</span>
+</button>
+</div>
+<section class="mb-12 relative">
+<div class="bg-error text-on-error rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6 shadow-[0_8px_30px_rgb(186,26,26,0.2)]">
+<span aria-hidden="true" class="material-symbols-outlined icon-fill text-[80px] md:text-[120px] animate-pulse">warning</span>
+<div class="text-center md:text-left flex-1">
+<h1 class="font-display-lg text-display-lg tracking-wide uppercase mb-2">Emergencia</h1>
+<p class="font-headline-md text-headline-md opacity-95">Prioridad I - Requiere atención médica inmediata</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant shadow-sm w-[90%] md:w-[85%] mx-auto -mt-8 relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined icon-fill">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Paciente</p>
+<p class="font-headline-md text-headline-md text-on-surface">Martín Condori Quispe, 58 años</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full md:w-auto">
+<div class="bg-surface-bright px-4 py-2 rounded-lg border border-outline-variant/50">
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Presión Arterial</p>
+<p class="font-headline-md text-headline-md text-error">185/115</p>
+</div>
+<div class="bg-surface-bright px-4 py-2 rounded-lg border border-outline-variant/50">
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Ritmo Cardíaco</p>
+<p class="font-headline-md text-headline-md text-error">128 lpm</p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<section class="flex flex-col gap-6">
+<div class="bg-surface-container-low border-l-[6px] border-primary rounded-r-2xl rounded-l-sm p-6 md:p-8 flex-1 flex flex-col shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-[32px] icon-fill">auto_awesome</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Explicación de IA</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-6 flex-1">
+                        El patrón de síntomas reportados (dolor torácico opresivo de inicio súbito irradiado al brazo izquierdo, acompañado de sudoración profusa) en combinación con cifras tensionales críticas (PA 185/115), sugiere un altísimo riesgo de <strong>Síndrome Coronario Agudo</strong>.
+                    </p>
+<div class="bg-surface-variant rounded-xl p-4 flex gap-3 items-start border border-outline-variant/30">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant mt-1">info</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Aviso Clínico</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm leading-snug">
+                                Este es un análisis probabilístico generado para soporte de triaje. <strong>No constituye un diagnóstico médico final</strong> y requiere estabilización inmediata y derivación.
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 border border-outline-variant shadow-sm flex-1">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface text-[28px]">summarize</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Resumen clínico</h2>
+</div>
+<dl class="space-y-4">
+<div>
+<dt class="font-label-md text-label-md text-on-surface-variant">Motivo principal</dt>
+<dd class="font-body-md text-body-md text-on-surface mt-1">Dolor opresivo en el pecho, intensidad 9/10.</dd>
+</div>
+<div>
+<dt class="font-label-md text-label-md text-on-surface-variant">Tiempo de enfermedad</dt>
+<dd class="font-body-md text-body-md text-on-surface mt-1">Aproximadamente 45 minutos desde el inicio abrupto.</dd>
+</div>
+<div>
+<dt class="font-label-md text-label-md text-on-surface-variant">Antecedentes relevantes</dt>
+<dd class="font-body-md text-body-md text-on-surface mt-1">
+<ul class="list-disc pl-5 mt-1 space-y-1">
+<li>Hipertensión arterial (tratamiento irregular).</li>
+<li>Diabetes Mellitus tipo 2.</li>
+</ul>
+</dd>
+</div>
+<div>
+<dt class="font-label-md text-label-md text-on-surface-variant">Otros síntomas</dt>
+<dd class="font-body-md text-body-md text-on-surface mt-1 flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-sm">Diaforesis (Sudoración)</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-sm">Náuseas</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-sm">Dificultad respiratoria</span>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</div>
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-4 px-margin-mobile flex flex-col md:flex-row justify-end gap-3 md:gap-4 z-50 md:relative md:border-none md:bg-transparent md:p-0 md:mt-12 md:pb-12 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] md:shadow-none">
+<button class="flex-1 md:flex-none border-2 border-primary text-primary hover:bg-surface-container-low px-6 min-h-[56px] rounded-full font-button text-button flex items-center justify-center gap-2 transition-colors">
+<span aria-hidden="true" class="material-symbols-outlined">translate</span>
+<span>Traducir a Quechua</span>
+</button>
+<button class="flex-1 md:flex-none bg-primary text-on-primary hover:bg-on-primary-fixed-variant px-8 min-h-[56px] rounded-full font-button text-button flex items-center justify-center gap-2 transition-colors shadow-sm">
+<span aria-hidden="true" class="material-symbols-outlined icon-fill">picture_as_pdf</span>
+<span>Generar Carta de Referencia</span>
+</button>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vista Previa - Carta de Referencia Médica</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#eff4ff",
+                      "primary": "#0056b0",
+                      "on-primary-container": "#f4f5ff",
+                      "inverse-primary": "#abc7ff",
+                      "on-secondary-fixed": "#001e2f",
+                      "primary-container": "#0f6edb",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "surface-container-high": "#dee9fc",
+                      "outline": "#727785",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#793100",
+                      "tertiary-container": "#bb5000",
+                      "secondary-container": "#39b8fd",
+                      "on-secondary-container": "#004666",
+                      "surface-variant": "#d9e3f6",
+                      "on-primary-fixed-variant": "#004590",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#fff3ef",
+                      "surface-dim": "#d0dbed",
+                      "primary-fixed-dim": "#abc7ff",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#89ceff",
+                      "on-primary-fixed": "#001b3f",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#e6eeff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#ffdbcb",
+                      "surface-container-highest": "#d9e3f6",
+                      "tertiary": "#943e00",
+                      "on-tertiary-fixed": "#341100",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#005cbc",
+                      "on-primary": "#ffffff",
+                      "background": "#f8f9ff",
+                      "secondary": "#006591",
+                      "on-surface": "#121c2a",
+                      "on-background": "#121c2a",
+                      "primary-fixed": "#d7e2ff",
+                      "outline-variant": "#c1c6d5",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface": "#f8f9ff",
+                      "on-surface-variant": "#414753",
+                      "inverse-surface": "#27313f",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-tablet": "32px",
+                      "touch-target": "48px",
+                      "gutter": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Atkinson Hyperlegible Next"],
+                      "label-md": ["Atkinson Hyperlegible Next"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "headline-lg": ["Atkinson Hyperlegible Next"],
+                      "button": ["Atkinson Hyperlegible Next"],
+                      "display-lg": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "label-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                      "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                      "button": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                      "display-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+                      "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Print optimization to ensure background colors remain if user decides to use native print */
+        @media print {
+            body { background: white !important; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #c1c6d5 !important; }
+            .print-hide { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Canvas Area (Navigation suppressed due to task-focused context) -->
+<main class="w-full flex flex-col items-center py-margin-mobile md:py-margin-tablet px-margin-mobile md:px-margin-tablet relative">
+<!-- Top Actions / Context Bar -->
+<div class="w-full max-w-5xl flex justify-between items-center mb-6 print-hide">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="h-touch-target w-touch-target flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-primary" onclick="window.history.back()">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Previsualización de Documento</h1>
+</div>
+</div>
+<!-- Document Container (The Paper) -->
+<article class="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant p-6 md:p-12 print-shadow-none relative overflow-hidden">
+<!-- Subtle Watermark/Pattern -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#0056b0 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-primary pb-6 mb-8 relative z-10 gap-4">
+<div class="flex items-center gap-4">
+<img alt="Logo" class="w-16 h-16 rounded-lg object-cover shadow-sm bg-surface-container" data-alt="A clean, minimalist logo mark for a modern healthcare application, featuring an abstract blue cross composed of digital data nodes, placed against a pure white background in a well-lit, sterile environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBJFBQVkcSD3sExhiDGQJARWcPPG9BGvOXIHVU7h2CXY6VUaJJWhN--y9gw70WUrqkJC1YAUUyCrFqqMJYfOiGo9XuA0a5QneV_-7E_TZ8YT3kouMNE9Y8cKcVlxp4ZiuIXcFYwnJlIR0sNlhVeGdhXkAJ1FAnyzjA6kKRvz8yPVfZpbmoZ8h7YdxhOZESojIs31SsXlCz3UzRx7tOmmqT3jiw-zJeChJcC3kOerguEDSb6B9Zs8HjEtrfdcZLxcqbgUoz5CYyh0"/>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">MEDIQ Perú AI</h2>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mt-1">Carta de Referencia Médica</p>
+</div>
+</div>
+<div class="text-left md:text-right">
+<p class="font-body-md text-body-md text-on-surface-variant"><span class="font-label-md text-label-md">Origen:</span> Posta Médica Rural - Chinchero</p>
+<p class="font-body-md text-body-md text-on-surface-variant"><span class="font-label-md text-label-md">Fecha:</span> 24 Octubre 2023</p>
+<p class="font-body-md text-body-md text-on-surface-variant"><span class="font-label-md text-label-md">Folio N°:</span> REF-2023-0892</p>
+</div>
+</header>
+<!-- Patient Data (Bento Grid Style) -->
+<section class="mb-10 relative z-10">
+<h3 class="font-label-md text-label-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+                    Datos del Paciente
+                </h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-surface-container p-5 rounded-lg border border-outline-variant">
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Apellidos y Nombres</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Quispe Mamani, Juan Carlos</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">DNI</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">45678912</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">H.C.</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">HC-10293</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Edad</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">65 años</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Sexo</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Masculino</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Comunidad / Procedencia</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Sector Alto Qosqo</p>
+</div>
+</div>
+</section>
+<!-- Referral Details -->
+<section class="mb-10 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-label-md text-label-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stethoscope</span>
+                            Motivo de Referencia
+                        </h3>
+<p class="font-body-md text-body-md text-on-surface mt-1">Evaluación especializada por cuadro respiratorio agudo con signos de alarma.</p>
+</div>
+<!-- Urgency Badge -->
+<div class="flex items-center gap-2 bg-error-container text-on-error-container px-4 py-2 rounded-full shadow-sm border border-error/20">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-md text-label-md tracking-wide">Urgencia Alta / Prioridad 1</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Clinical Summary -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Resumen Clínico</h4>
+<div class="bg-surface p-5 rounded-lg border-l-4 border-primary text-on-surface-variant leading-relaxed">
+<p class="font-body-md text-body-md">
+                                Paciente varón adulto mayor, acude a posta médica refiriendo tiempo de enfermedad de 7 días caracterizado por tos exigente, alza térmica no cuantificada y disnea progresiva que actualmente es de reposo.
+                                <br/><br/>
+<strong>Funciones Vitales:</strong> PA: 110/70 mmHg, FC: 102 lpm, FR: 28 rpm, T: 38.5°C, SatO2: 86% (a medio ambiente).
+                                <br/><br/>
+<strong>Examen Físico:</strong> Paciente en mal estado general, polipneico. Tórax: Tirajes intercostales y subcostales. Pulmones: Crepitantes difusos en bases y tercio medio de ambos hemitórax. Resto del examen no contributorio. Se inició oxigenoterapia por cánula binasal a 4L/min mejorando saturación a 92%.
+                            </p>
+</div>
+</div>
+<!-- Recommendations / Actions Taken -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Recomendaciones y Plan de Traslado</h4>
+<ul class="list-disc list-inside font-body-md text-body-md text-on-surface-variant space-y-2 ml-2">
+<li>Traslado inmediato a Hospital de Apoyo Nivel II-1 (Urgencias).</li>
+<li>Mantener vía aérea permeable y oxigenoterapia continua durante el trayecto para mantener SatO2 &gt; 90%.</li>
+<li>Monitoreo estricto de funciones vitales cada 15 minutos.</li>
+<li>Se administró Paracetamol 500mg VO condicional a fiebre en posta.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Signatures -->
+<section class="mt-16 pt-8 border-t border-outline-variant relative z-10 flex flex-col md:flex-row justify-around gap-12 md:gap-4 text-center">
+<div class="flex flex-col items-center">
+<div class="w-48 border-b border-on-surface-variant mb-2 h-16"></div>
+<p class="font-label-md text-label-md text-on-surface">Dr. Martín Torres S.</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Médico Jefe / CMP: 89452</p>
+</div>
+<div class="flex flex-col items-center opacity-70">
+<div class="w-32 h-32 border-2 border-dashed border-outline-variant rounded-full flex items-center justify-center mb-2 text-outline">
+<span class="font-label-md text-label-md text-sm text-center px-4">Espacio para Sello Institucional</span>
+</div>
+</div>
+</section>
+</article>
+<!-- Bottom Action Bar -->
+<div class="w-full max-w-4xl mt-8 flex flex-col md:flex-row justify-end items-center gap-4 print-hide">
+<button class="w-full md:w-auto min-h-[56px] px-8 rounded-full border-2 border-primary text-primary font-button text-button hover:bg-surface-container-high transition-colors focus:ring-4 focus:ring-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">edit_document</span>
+                Editar Datos
+            </button>
+<button class="w-full md:w-auto min-h-[56px] px-8 rounded-full bg-primary-container text-on-primary-container font-button text-button hover:bg-primary transition-colors focus:ring-4 focus:ring-primary/20 shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                Descargar PDF
+            </button>
+</div>
+</main>
+</body></html>

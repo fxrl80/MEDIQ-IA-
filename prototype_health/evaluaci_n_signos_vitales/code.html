@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MEDIQ Perú AI - Registro de Paciente</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Design System -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#793100",
+                      "surface-bright": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary": "#943e00",
+                      "outline": "#727785",
+                      "on-secondary-fixed": "#001e2f",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#d9e3f6",
+                      "secondary-fixed": "#c9e6ff",
+                      "secondary-container": "#39b8fd",
+                      "primary-fixed-dim": "#abc7ff",
+                      "on-surface": "#121c2a",
+                      "on-primary-fixed": "#001b3f",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#89ceff",
+                      "on-primary-fixed-variant": "#004590",
+                      "inverse-surface": "#27313f",
+                      "on-primary": "#ffffff",
+                      "on-background": "#121c2a",
+                      "on-tertiary-container": "#fff3ef",
+                      "outline-variant": "#c1c6d5",
+                      "on-primary-container": "#f4f5ff",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "secondary": "#006591",
+                      "surface-container-highest": "#d9e3f6",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#ffdbcb",
+                      "primary": "#0056b0",
+                      "on-tertiary-fixed": "#341100",
+                      "on-secondary-container": "#004666",
+                      "primary-fixed": "#d7e2ff",
+                      "inverse-primary": "#abc7ff",
+                      "surface-dim": "#d0dbed",
+                      "surface-tint": "#005cbc",
+                      "surface-container-low": "#eff4ff",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#414753",
+                      "surface-container": "#e6eeff",
+                      "on-secondary": "#ffffff",
+                      "background": "#f8f9ff",
+                      "tertiary-container": "#bb5000",
+                      "primary-container": "#0f6edb",
+                      "surface-container-high": "#dee9fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-tablet": "32px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "body-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "label-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "button": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "display-lg": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "headline-md": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "headline-lg": ["Atkinson Hyperlegible Next", "sans-serif"],
+                      "body-lg": ["Atkinson Hyperlegible Next", "sans-serif"]
+              },
+              "fontSize": {
+                      "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "button": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "display-lg": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Custom styles for robust focus states and hiding number arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        .toggle-checkbox:checked + div {
+            background-color: var(--tw-colors-error-container);
+            border-color: var(--tw-colors-error);
+        }
+        .toggle-checkbox:checked + div .toggle-text {
+            color: var(--tw-colors-on-error-container);
+        }
+        .toggle-checkbox:checked + div .toggle-icon {
+            color: var(--tw-colors-error);
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Focus styles for accessibility */
+        .input-ring:focus-within {
+            border-color: var(--tw-colors-primary);
+            box-shadow: 0 0 0 2px var(--tw-colors-primary-fixed-dim);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-[72px] bg-surface border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">MEDIQ Perú AI</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cloud_sync</span>
+<span class="font-label-md text-label-md text-on-surface-variant text-sm">En línea</span>
+</div>
+<button class="w-touch-target h-touch-target rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="w-touch-target h-touch-target rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">wifi</span>
+</button>
+<button class="w-touch-target h-touch-target rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-[72px] h-[calc(100vh-72px)] z-40 py-base bg-surface-container-low shadow-sm w-64 border-r border-outline-variant">
+<div class="px-6 py-4 mb-4">
+<h2 class="font-label-md text-label-md text-on-surface">Posta de Salud Rural</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Modo Tablet</p>
+</div>
+<ul class="flex-1 flex flex-col gap-2">
+<li>
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Pacientes</span>
+</a>
+</li>
+<li>
+<a class="bg-secondary-container text-on-secondary-container rounded-xl mx-2 flex items-center gap-4 px-4 py-3 font-bold opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-label-md text-label-md">Nuevo Registro</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">sync</span>
+<span class="font-label-md text-label-md">Sincronización</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Ajustes</span>
+</a>
+</li>
+</ul>
+<div class="p-4 mt-auto">
+<button class="w-full flex justify-center items-center gap-2 text-error font-button text-button h-touch-target rounded-lg hover:bg-error-container transition-colors border border-error">
+<span class="material-symbols-outlined">logout</span>
+                Finalizar Turno
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-64 pt-[96px] pb-24 px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto">
+<!-- Header & Stepper -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-6">Registro Clínico</h1>
+<div class="flex items-center w-full max-w-3xl">
+<!-- Step 1: Done -->
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="ml-3 font-label-md text-label-md text-on-surface-variant hidden sm:inline">1. Identificación</span>
+</div>
+<div class="flex-1 h-0.5 bg-outline-variant mx-4"></div>
+<!-- Step 2: Active -->
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">
+                        2
+                    </div>
+<span class="ml-3 font-label-md text-label-md text-primary font-bold hidden sm:inline">2. Signos vitales</span>
+</div>
+<div class="flex-1 h-0.5 bg-outline-variant mx-4"></div>
+<!-- Step 3: Pending -->
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-bold">
+                        3
+                    </div>
+<span class="ml-3 font-label-md text-label-md text-on-surface-variant hidden sm:inline">3. Triaje IA</span>
+</div>
+</div>
+</div>
+<!-- Form Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Column 1: Vital Signs (Numeric) -->
+<div class="xl:col-span-7 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Signos Vitales</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+<!-- Temperatura -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Temperatura</label>
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 transition-colors">
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0" placeholder="36.5" step="0.1" type="number"/>
+<span class="font-label-md text-label-md text-outline ml-2 whitespace-nowrap">°C</span>
+</div>
+</div>
+<!-- Saturación -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">SpO2</label>
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 transition-colors">
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0" placeholder="98" type="number"/>
+<span class="font-label-md text-label-md text-outline ml-2 whitespace-nowrap">%</span>
+</div>
+</div>
+<!-- Presión Arterial -->
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Presión Arterial</label>
+<div class="flex items-center gap-4">
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 flex-1 transition-colors relative">
+<span class="absolute -top-2.5 left-3 bg-surface px-1 text-xs font-label-md text-outline-variant">Sistólica</span>
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0 text-center" placeholder="120" type="number"/>
+</div>
+<span class="font-display-lg text-outline-variant">/</span>
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 flex-1 transition-colors relative">
+<span class="absolute -top-2.5 left-3 bg-surface px-1 text-xs font-label-md text-outline-variant">Diastólica</span>
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0 text-center" placeholder="80" type="number"/>
+</div>
+<span class="font-label-md text-label-md text-outline w-12">mmHg</span>
+</div>
+</div>
+<!-- Frecuencia Cardíaca -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Frecuencia Cardíaca</label>
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 transition-colors">
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0" placeholder="75" type="number"/>
+<span class="font-label-md text-label-md text-outline ml-2 whitespace-nowrap">lpm</span>
+</div>
+</div>
+<!-- Frecuencia Respiratoria -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Frecuencia Respiratoria</label>
+<div class="input-ring flex items-center bg-surface border border-outline-variant rounded-lg h-[56px] px-4 transition-colors">
+<input class="bg-transparent border-none outline-none w-full font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0" placeholder="16" type="number"/>
+<span class="font-label-md text-label-md text-outline ml-2 whitespace-nowrap">rpm</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Alarms & Reason -->
+<div class="xl:col-span-5 space-y-6">
+<!-- Red Flags Toggles -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Signos de Alarma</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-6">Marque si el paciente presenta alguna de estas condiciones.</p>
+<div class="space-y-3">
+<!-- Toggle 1 -->
+<label class="block cursor-pointer relative">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="flex items-center justify-between p-4 rounded-lg border-2 border-outline-variant bg-surface transition-all duration-200 min-h-[64px]">
+<span class="font-label-md text-label-md text-on-surface toggle-text">Dolor torácico intenso</span>
+<span class="material-symbols-outlined text-outline-variant toggle-icon transition-colors text-3xl">favorite</span>
+</div>
+</label>
+<!-- Toggle 2 -->
+<label class="block cursor-pointer relative">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="flex items-center justify-between p-4 rounded-lg border-2 border-outline-variant bg-surface transition-all duration-200 min-h-[64px]">
+<span class="font-label-md text-label-md text-on-surface toggle-text">Convulsiones recientes</span>
+<span class="material-symbols-outlined text-outline-variant toggle-icon transition-colors text-3xl">neurology</span>
+</div>
+</label>
+<!-- Toggle 3 (Different styling for Pregnancy - not an error) -->
+<label class="block cursor-pointer relative">
+<input class="sr-only peer" type="checkbox"/>
+<div class="flex items-center justify-between p-4 rounded-lg border-2 border-outline-variant bg-surface transition-all duration-200 min-h-[64px] peer-checked:bg-secondary-container peer-checked:border-secondary peer-checked:text-on-secondary-container">
+<span class="font-label-md text-label-md text-on-surface peer-checked:text-on-secondary-container">Embarazo (Sospecha/Confirmado)</span>
+<span class="material-symbols-outlined text-outline-variant peer-checked:text-secondary text-3xl peer-checked:[font-variation-settings:'FILL'1]">pregnant_woman</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Reason for Consult -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col h-[calc(100%-410px)] min-h-[200px]">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">edit_document</span>
+<h2 class="font-label-md text-label-md text-on-surface">Motivo de consulta</h2>
+</div>
+<div class="input-ring flex-1 flex flex-col bg-surface border border-outline-variant rounded-lg p-1 transition-colors">
+<textarea class="flex-1 bg-transparent border-none outline-none w-full font-body-md text-body-md text-on-surface placeholder:text-outline p-3 resize-none" placeholder="Describa brevemente los síntomas principales que reporta el paciente..."></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-10 pt-6 border-t border-outline-variant flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+<button class="w-full sm:w-auto px-6 h-[56px] rounded-lg font-button text-button text-primary hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">arrow_back</span>
+                Volver
+            </button>
+<button class="w-full sm:w-auto px-8 h-[56px] rounded-lg bg-primary-container text-on-primary-container font-button text-button hover:bg-surface-tint hover:text-white transition-all shadow-sm flex items-center justify-center gap-2">
+                Evaluar paciente
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot_2</span>
+</button>
+</div>
+</main>
+</body></html>

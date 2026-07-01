@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Perfil de Usuario - MEDIQ Perú AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#bb5000",
+                      "primary-fixed-dim": "#abc7ff",
+                      "on-background": "#121c2a",
+                      "surface-container-highest": "#d9e3f6",
+                      "inverse-primary": "#abc7ff",
+                      "on-secondary-container": "#004666",
+                      "surface-variant": "#d9e3f6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#fff3ef",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "surface-container": "#e6eeff",
+                      "on-secondary-fixed": "#001e2f",
+                      "primary": "#0056b0",
+                      "surface-dim": "#d0dbed",
+                      "on-tertiary-fixed-variant": "#793100",
+                      "on-primary-fixed-variant": "#004590",
+                      "secondary-fixed": "#c9e6ff",
+                      "outline-variant": "#c1c6d5",
+                      "surface-container-low": "#eff4ff",
+                      "on-surface-variant": "#414753",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-tertiary-fixed": "#341100",
+                      "tertiary": "#943e00",
+                      "surface": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "primary-container": "#0f6edb",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#89ceff",
+                      "outline": "#727785",
+                      "tertiary-fixed": "#ffdbcb",
+                      "secondary-container": "#39b8fd",
+                      "inverse-surface": "#27313f",
+                      "on-primary-container": "#f4f5ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface-tint": "#005cbc",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-container-high": "#dee9fc",
+                      "background": "#f8f9ff",
+                      "secondary": "#006591",
+                      "on-primary-fixed": "#001b3f",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#121c2a",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "touch-target": "48px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-tablet": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "body-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "label-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "body-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "display-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "button": [
+                              "Atkinson Hyperlegible Next"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "button": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-touch-target bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button aria-label="Abrir menú" class="md:hidden flex items-center justify-center w-touch-target h-touch-target text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary">MEDIQ Perú AI</div>
+</div>
+<div class="flex items-center">
+<button aria-label="Idioma" class="flex items-center justify-center w-touch-target h-touch-target text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button aria-label="Conectividad" class="flex items-center justify-center w-touch-target h-touch-target text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined text-green-600">wifi</span>
+</button>
+<button aria-label="Perfil de usuario" class="flex items-center justify-center w-touch-target h-touch-target text-primary font-bold transition-colors rounded-full scale-95 duration-150">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full z-40 py-base bg-surface-container-low shadow-sm w-64 pt-20">
+<div class="flex flex-col items-center p-4 border-b border-outline-variant/30 mb-4">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-2 shadow-sm overflow-hidden border-2 border-surface-container-lowest">
+<img alt="Usuario Clínico" class="w-full h-full object-cover" data-alt="A professional headshot of a clinical health technician wearing a white coat over a light blue shirt, with a warm and empathetic expression. The background is a clean, slightly blurred clinical setting. Lighting is bright, soft, and modern, reflecting a sterile yet welcoming environment in rural Peru. High-key light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY41jiZ3Ujia6WyJOADThUkLKCqQAaIjxbMwReElOW9njVxxJLQv-Aq8MTfhbf8I2lVpX_02mjU_uoi1a57rMCqGjfnwEJno-TpAzQi33RaX5XXjhJVhoR1wHtPN6gahYOU7tcGIeDCx4x1kZK9fAtPUwV7PgJCLo544f3nFbcIk0shKsBu2BzUeC7fJ0ss5Cjx9NGJDd8W28BQUsIeaCT8gnesfWoAY8EJbaDavRlfr25Zt224wB_YFLcrSAPRIKf8Fox2HDsMkI"/>
+</div>
+<div class="font-label-md text-label-md text-primary font-bold text-center">Posta de Salud Rural</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm text-center">Modo Tablet</div>
+</div>
+<nav class="flex-1 overflow-y-auto font-label-md text-label-md">
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl mb-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Pacientes</span>
+</a>
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl mb-1" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Nuevo Registro</span>
+</a>
+<a class="text-on-surface-variant mx-2 flex items-center gap-4 px-4 py-3 hover:bg-surface-variant rounded-xl mb-1" href="#">
+<span class="material-symbols-outlined">sync</span>
+<span>Sincronización</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-xl mx-2 flex items-center gap-4 px-4 py-3 opacity-80 transition-all mb-1 font-bold" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1">settings</span>
+<span>Ajustes</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-error text-on-error font-button text-button rounded-xl hover:bg-error/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined">logout</span>
+                Finalizar Turno
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-20 md:pl-64 min-h-screen p-margin-mobile md:p-margin-tablet">
+<div class="max-w-5xl mx-auto space-y-gutter">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Perfil Profesional</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestione su información y preferencias del sistema.</p>
+</div>
+</div>
+<!-- Profile Overview Bento Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.02)] overflow-hidden">
+<div class="flex flex-col md:flex-row p-6 md:p-8 gap-8 items-center md:items-start border-l-4 border-primary">
+<div class="relative group">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-surface-container overflow-hidden shadow-sm">
+<img alt="Dr. Ricardo Silva" class="w-full h-full object-cover" data-alt="A close-up portrait of Dr. Ricardo Silva, a dedicated health technician in rural Peru. He is wearing a professional light blue scrub top. His expression is confident and friendly. The lighting is soft and natural, emphasizing high clarity and modern clinical professionalism against a clean, white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0yYQmyAbVfq5oGK_3kFvdXvvxRBidQO3s73glM3pwUwjr91FF_yfaAxe2bvpwgHLkILfabKk4B1JubJWAdo3yku-07bzfE9k5usHljRqz21txrLI99RCmCyzGkz2kguPpRYfdNP5D8LyS3S-sX9OcAUN41qBjfRu8oR43hBnR_xWpq_zI7QKo6__pHetZeSo4Noyl08t4p1s6IjXOBr9xqdYWsU5sEy1Cr6MPq-4rXb7ChFrBO0P3-O5IPt9ebFXk2onH843--ik"/>
+</div>
+<button aria-label="Actualizar foto" class="absolute bottom-0 right-0 w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-sm hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 text-center md:text-left space-y-2">
+<div class="inline-flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full text-primary font-label-md text-label-md mb-2">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                            Técnico en Salud Intercultural
+                        </div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Dr. Ricardo Silva</h2>
+<div class="flex flex-col md:flex-row gap-4 mt-4 font-body-lg text-body-lg text-on-surface-variant">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-outline">location_on</span>
+                                Posta Rural Huancavelica
+                            </div>
+<div class="hidden md:block text-outline-variant">•</div>
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-outline">badge</span>
+                                CMP: 48921
+                            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Impact Statistics Grid -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Estadísticas de Impacto (Mes Actual)</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between h-40 relative overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container rounded-full opacity-50"></div>
+<div class="flex items-center justify-between z-10">
+<span class="font-body-md text-body-md text-on-surface-variant">Total Atendidos</span>
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">groups</span>
+</div>
+<div class="z-10 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">342</span>
+<span class="font-label-md text-label-md text-secondary-container flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12%
+                            </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between h-40 relative overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error-container rounded-full opacity-30"></div>
+<div class="flex items-center justify-between z-10">
+<span class="font-body-md text-body-md text-on-surface-variant">Emergencias Detectadas</span>
+<span class="material-symbols-outlined text-error bg-error-container p-2 rounded-lg">warning</span>
+</div>
+<div class="z-10 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">14%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">del total</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between h-40 relative overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-high rounded-full opacity-50"></div>
+<div class="flex items-center justify-between z-10">
+<span class="font-body-md text-body-md text-on-surface-variant">Tiempo Promedio Triaje</span>
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg">timer</span>
+</div>
+<div class="z-10 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">8.5</span>
+<span class="font-body-md text-body-md text-on-surface-variant">minutos</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Configuration & Info Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Preferences -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex flex-col h-full">
+<div class="p-6 border-b border-outline-variant bg-surface-bright rounded-t-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">tune</span>
+                            Configuración de Preferencias
+                        </h3>
+</div>
+<div class="p-6 space-y-6 flex-1">
+<!-- Language Toggle -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Idioma Principal de la Interfaz</label>
+<div class="flex bg-surface-container-low p-1 rounded-lg border border-outline-variant">
+<button class="flex-1 py-3 px-4 font-label-md text-label-md rounded-md bg-white shadow-sm border border-outline-variant text-primary flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined">language</span> Español
+                                </button>
+<button class="flex-1 py-3 px-4 font-label-md text-label-md rounded-md text-on-surface-variant hover:bg-surface-container flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined">public</span> Runasimi (Quechua)
+                                </button>
+</div>
+</div>
+<!-- Font Size Toggle -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Tamaño de Fuente (Legibilidad en Campo)</label>
+<div class="flex bg-surface-container-low p-1 rounded-lg border border-outline-variant">
+<button class="flex-1 py-3 px-4 font-label-md text-label-md rounded-md bg-white shadow-sm border border-outline-variant text-primary flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">format_size</span> Normal
+                                </button>
+<button class="flex-1 py-3 px-4 font-label-md text-label-md rounded-md text-on-surface-variant hover:bg-surface-container flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">format_size</span> Grande
+                                </button>
+</div>
+</div>
+<!-- Sync Mode -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Modo de Sincronización</label>
+<select class="w-full h-14 px-4 bg-surface-container-lowest border-2 border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 transition-colors">
+<option value="auto">Automática (Cuando haya red)</option>
+<option value="manual">Manual (Solo al final del turno)</option>
+<option value="wifi">Solo con Wi-Fi</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Account Info & Actions -->
+<section class="flex flex-col gap-gutter h-full">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<div class="p-6 border-b border-outline-variant bg-surface-bright rounded-t-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">badge</span>
+                                Información de la Cuenta
+                            </h3>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Documento de Identidad (DNI)</span>
+<span class="font-label-md text-label-md text-on-surface">45239812</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Código de Colegiatura (CMP)</span>
+<span class="font-label-md text-label-md text-on-surface">48921</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Último Inicio de Sesión</span>
+<div class="text-right">
+<span class="block font-label-md text-label-md text-on-surface">Hoy, 06:30 AM</span>
+<span class="block font-body-md text-body-md text-on-surface-variant text-sm">Dispositivo: Tablet MEDIQ-04</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Versión del Sistema AI</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-md text-label-md text-on-surface">v2.4.1 (Actualizado)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- IA Insights Placeholder / Extra info -->
+<div class="bg-[#F0F9FF] rounded-xl border border-primary p-6 flex items-start gap-4 flex-1">
+<span class="material-symbols-outlined text-primary mt-1">lightbulb</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-1">Recomendación IA</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Basado en tu historial reciente, configurar la sincronización a "Manual" podría ahorrar batería durante las visitas a campo largo hoy.</p>
+</div>
+</div>
+<!-- Danger Zone / Logout -->
+<div class="bg-surface-container-lowest rounded-xl border border-error-container p-6 mt-auto">
+<h4 class="font-label-md text-label-md text-error mb-4">Zona de Seguridad</h4>
+<button class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-error text-on-error font-button text-button rounded-xl hover:bg-error/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined">logout</span>
+                            Cerrar Sesión de Forma Segura
+                        </button>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm text-center mt-3">Asegúrese de sincronizar sus registros locales antes de salir.</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

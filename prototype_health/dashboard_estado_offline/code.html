@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Andean Clinical Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "primary": "#0056b0",
+                        "on-primary-container": "#f4f5ff",
+                        "inverse-primary": "#abc7ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "primary-container": "#0f6edb",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-container-high": "#dee9fc",
+                        "outline": "#727785",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "tertiary-container": "#bb5000",
+                        "secondary-container": "#39b8fd",
+                        "on-secondary-container": "#004666",
+                        "surface-variant": "#d9e3f6",
+                        "on-primary-fixed-variant": "#004590",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fff3ef",
+                        "surface-dim": "#d0dbed",
+                        "primary-fixed-dim": "#abc7ff",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-primary-fixed": "#001b3f",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e6eeff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-highest": "#d9e3f6",
+                        "tertiary": "#943e00",
+                        "on-tertiary-fixed": "#341100",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#005cbc",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "secondary": "#006591",
+                        "on-surface": "#121c2a",
+                        "on-background": "#121c2a",
+                        "primary-fixed": "#d7e2ff",
+                        "outline-variant": "#c1c6d5",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#414753",
+                        "inverse-surface": "#27313f",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-tablet": "32px",
+                        "touch-target": "48px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Atkinson Hyperlegible Next"],
+                        "label-md": ["Atkinson Hyperlegible Next"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "headline-lg": ["Atkinson Hyperlegible Next"],
+                        "button": ["Atkinson Hyperlegible Next"],
+                        "display-lg": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "button": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        .clinical-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-4 gap-base z-40 bg-surface-container-lowest border-r border-outline-variant w-72">
+<div class="flex items-center gap-3 mb-8 px-2 mt-4">
+<img class="w-10 h-10 object-contain rounded-md" data-alt="A minimalist, highly legible logo icon for a medical software called ACI Peru, featuring a stylized cross and mountain motif in solid primary blue on a crisp white background. Clean, vector style, suitable for a health app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIuCsq4coTaaIkn2QzPp0CXgEfAO_OwNjKEU4yuEFxrv_O7mV4LkmX3AgnX6C-otH8cW6DPHIHXirJcQronblbCcyZexENM5eYhnOk-CpMOyMt71ETTXSNP2xhkujVFC6q9exJn1CcVdjqgMPpkk6Qj1xaiFZ3o_G0jdBQEUjw9vFWnYRps48yVrvn1cDI54t6psHvUjE9VPYzmyIuIqutatSOCS4j9qcN9g-NZvQIDc-340ijpLGU7eWoteNPTZrfeKnhZN165BM"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">ACI Peru</h1>
+<p class="font-label-md text-label-md text-on-surface-variant text-sm">Posta Médica Rural</p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container font-button text-button h-touch-target rounded-xl flex items-center justify-center gap-2 mb-6 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+            Atención Rápida
+        </button>
+<ul class="flex flex-col gap-2 flex-1">
+<!-- Active State: Pacientes -->
+<li>
+<a class="flex items-center gap-3 px-4 h-touch-target bg-primary-container text-on-primary-container font-bold rounded-xl active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Pacientes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 h-touch-target text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md text-label-md">Nuevo Registro</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 h-touch-target text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">sync</span>
+<span class="font-label-md text-label-md">Sincronización</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 h-touch-target text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 h-touch-target text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Ayuda</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-72 h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin-tablet py-2 z-50 bg-surface shadow-sm border-b border-surface-container-low min-h-[72px]">
+<div class="flex-1 max-w-md">
+<!-- Search bar omitted for brevity, focusing on trailing actions -->
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Andean Clinical Intelligence</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 h-touch-target text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg">
+<span class="material-symbols-outlined">language</span>
+<span class="font-label-md text-label-md hidden lg:inline">Español / Runasimi</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">cloud_sync</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling female health technician wearing a white clinical coat in a well-lit medical setting. Bright, clear, high-resolution photography suitable for a user profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhuTV-kYl7Sc3lA_J-FIyULPaW9Sr6T12NI82DXY6rjA9iArGeLfRqJrTiW0wJBNZ_p2IucdtwdN6GCst7bkvTLnjdy_oKI3hLiZduKLIe_lh7HYpxoTOyaR9DSEunQR0y1dQvZU9yrI5Oty5s2-k88oakBby1Khg7vI9CiY1T4FhicFDDG8qJc41zL61IzC-yXg68zr96UH_jTKcMhmpK4i-LN00-epW9R9kznUKfzat7NpDRIaSiofzoCWt0EcYzktg2ckHg9ow"/>
+</div>
+</div>
+</header>
+<!-- OFFLINE BANNER -->
+<div class="bg-error-container text-on-error-container px-margin-tablet py-3 flex items-center justify-between border-b border-error/20 z-30 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">wifi_off</span>
+<p class="font-body-md text-body-md font-medium">Sin conexión — los datos se guardan localmente y se sincronizarán automáticamente</p>
+</div>
+<div class="bg-error text-on-error px-4 py-1.5 rounded-full font-label-md text-label-md shadow-sm">
+                3 evaluaciones pendientes de sincronizar
+            </div>
+</div>
+<!-- Dashboard Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-tablet bg-background">
+<div class="max-w-7xl mx-auto space-y-gutter">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">Tablero de Pacientes</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Gestión y triaje de atención del día.</p>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Urgency Counters -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 clinical-shadow flex flex-col justify-center">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Estado de Urgencia</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#dc2626]"></div>
+<span class="font-body-md text-body-md">Crítico</span>
+</div>
+<span class="font-headline-md text-headline-md">2</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#ea580c]"></div>
+<span class="font-body-md text-body-md">Urgente</span>
+</div>
+<span class="font-headline-md text-headline-md">5</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#16a34a]"></div>
+<span class="font-body-md text-body-md">Estable</span>
+</div>
+<span class="font-headline-md text-headline-md">12</span>
+</div>
+</div>
+</div>
+<!-- AI Insights -->
+<div class="lg:col-span-2 bg-surface-container-low border-2 border-primary-container rounded-xl p-6 clinical-shadow flex gap-6">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider font-bold">Asistente IA ACI</span>
+<span class="bg-primary-container/20 text-primary-container px-2 py-0.5 rounded text-xs font-bold">ACTIVO</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-2">Alerta de Brote Detectada</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Se ha registrado un incremento inusual del 40% en casos de afecciones respiratorias agudas en menores de 5 años durante las últimas 48 horas en este sector. Se sugiere preparar protocolos de nebulización preventivos.</p>
+</div>
+</div>
+</div>
+<!-- Patient Queue -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl clinical-shadow overflow-hidden mt-8">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-background">Fila de Atención Activa</h3>
+<button class="text-primary font-button hover:underline flex items-center gap-1">
+                            Ver historial completo
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
+<!-- Card 1 -->
+<div class="border border-outline-variant rounded-lg p-4 flex gap-4 hover:bg-surface-container-low transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#dc2626]"></div>
+<div class="w-12 h-12 rounded bg-surface-variant flex flex-col items-center justify-center shrink-0">
+<span class="text-xs font-bold text-on-surface-variant uppercase">Turno</span>
+<span class="font-bold text-lg leading-none">01</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-label-md text-label-md text-on-background">Mamani, Rosa (68)</h4>
+<span class="bg-[#dc2626]/10 text-[#dc2626] px-2 py-1 rounded text-xs font-bold uppercase tracking-wide">Crítico</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">Dificultad respiratoria severa, SatO2 85%.</p>
+<div class="mt-3 flex gap-2">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded font-button text-sm flex-1 text-center">Atender</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="border border-outline-variant rounded-lg p-4 flex gap-4 hover:bg-surface-container-low transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ea580c]"></div>
+<div class="w-12 h-12 rounded bg-surface-variant flex flex-col items-center justify-center shrink-0">
+<span class="text-xs font-bold text-on-surface-variant uppercase">Turno</span>
+<span class="font-bold text-lg leading-none">02</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-label-md text-label-md text-on-background">Quispe, Luis (7)</h4>
+<span class="bg-[#ea580c]/10 text-[#ea580c] px-2 py-1 rounded text-xs font-bold uppercase tracking-wide">Urgente</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">Fiebre alta (39.5°C), tos persistente.</p>
+<div class="mt-3 flex gap-2">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded font-button text-sm flex-1 text-center">Atender</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
